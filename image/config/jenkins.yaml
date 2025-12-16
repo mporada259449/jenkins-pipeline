@@ -9,18 +9,21 @@ jenkins:
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
+
+unclassified:
+  hashicorpVault:
+    configuration:
+      vaultUrl: "http://vault:8200"
+      engineVersion: 2
+      prefixPath: "secrets/jenkins"
+
 credentials:
   system:
     domainCredentials:
       - credentials:
-          - basicSSHUserPrivateKey:
+          - vaultAppRoleCredential:
+              id: "vault-approle-id"
+              roleId: "${CASC_VAULT_APPROLE}"
+              secretId: "${CASC_VAULT_APPROLE_SECRET}"
+              description: "Vault AppRole for Jenkins"
               scope: GLOBAL
-              id: "git-ssh-key"
-              username: "admin"
-              description: "SSH key for accessing private Git repos"
-              privateKeySource:
-                directEntry:
-                  privateKey: |
-                    -----BEGIN OPENSSH PRIVATE KEY-----
-                    
-                    -----END OPENSSH PRIVATE KEY-----
