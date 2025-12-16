@@ -1,3 +1,3 @@
-path "secrets/jenkins" {
+path "secrets/jenkins/*" {
     capabilities = ["read"]
 }

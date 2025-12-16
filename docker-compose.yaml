@@ -22,6 +22,9 @@ services:
       context: image/
       tags: 
         - my-jenkins:1.0
+    env_file: 
+    - path: image/jenkins.env
+      required: true
     ports:
      - "50000:50000"
      - "8080:8080"
