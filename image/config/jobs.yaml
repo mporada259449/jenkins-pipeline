@@ -6,9 +6,6 @@ jobs:
       }
   - script: >
       freeStyleJob('Create-CI'){
-        wrappers{
-          sshAgent('git-ssh-key')
-        }
         scm{
           git {
             remote {
