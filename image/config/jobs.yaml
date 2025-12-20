@@ -5,10 +5,7 @@ jobs:
         displayName('Seed Job')
       }
   - script: >
-      freeStyleJob('Create-CI'){
-        wrappers{
-          sshAgent('git-ssh-key')
-        }
+      freeStyleJob('seed-jobs/Create-CI'){
         scm{
           git {
             remote {

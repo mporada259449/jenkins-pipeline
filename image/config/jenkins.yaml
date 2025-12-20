@@ -16,6 +16,7 @@ unclassified:
       vaultUrl: "http://vault:8200"
       engineVersion: 2
       prefixPath: "secrets/jenkins"
+      vaultCredentialId: "vault-approle-id"
 
 credentials:
   system:
@@ -27,3 +28,10 @@ credentials:
               secretId: "${CASC_VAULT_APPROLE_SECRET}"
               description: "Vault AppRole for Jenkins"
               scope: GLOBAL
+          - vaultSSHUserPrivateKeyImpl:
+              id: "git-ssh-key"
+              path: "secrets/jenkins/ssh-key"
+              privateKeyKey: "key"
+              scope: GLOBAL
+              usernameKey: "git"
+              passphraseKey: "passphrase"
