@@ -5,7 +5,7 @@ jobs:
         displayName('Seed Job')
       }
   - script: >
-      freeStyleJob('Create-CI'){
+      freeStyleJob('seed-jobs/Create-CI'){
         scm{
           git {
             remote {
