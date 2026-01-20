@@ -1,11 +1,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: jenkins-deploy
-  label:
-    app: jenkins
+  name: jenkins-deployment
+  namespace: default
+  labels:
+    component: jenkins
 spec:
   replicas: 1
   selector:
+    matchLabels:
+      component: jenkins
   template:
-
+    metadata:
+      labels:
+        component: jenkins
+    spec:
+      containers:
+      - name: jenkins
+        image: my-jenkins:1.0
+        ports:
+        - containerPort: 50000
+        - containerPort: 8080
+#        env:
