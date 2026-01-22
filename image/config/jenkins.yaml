@@ -33,5 +33,5 @@ credentials:
               path: "${CASC_VAULT_PATHS}/ssh-key"
               privateKeyKey: "key"
               scope: GLOBAL
-              usernameKey: "git"
+              usernameKey: "username"
               passphraseKey: "passphrase"

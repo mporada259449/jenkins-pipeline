@@ -37,7 +37,7 @@ data:
     vault secrets enable -path=secrets/jenkins -version=2 kv
 
     echo "Creating SSH secrets"
-    cat /data/.ssh/ssh-jenkins-read | vault kv put -mount=secrets/jenkins ssh-key key=- passphrase=""
+    cat /data/.ssh/id_rsa | vault kv put -mount=secrets/jenkins ssh-key key=- passphrase="" username=""
 
     echo "Enable AppRole auth"
     vault auth enable approle

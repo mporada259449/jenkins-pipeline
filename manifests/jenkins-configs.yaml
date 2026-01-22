@@ -3,5 +3,5 @@ kind: ConfigMap
 metadata:
   name: jenkins-env
 data:
-  CASC_VAULT_URL: http://vault-svc:8200
+  CASC_VAULT_URL: http://vault-svc:4224
   CASC_VAULT_PATHS: secrets/jenkins

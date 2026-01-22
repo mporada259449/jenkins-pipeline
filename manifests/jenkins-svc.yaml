@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jenkins-svc
+spec:
+  selector:
+    component: jenkins
+  ports:
+  - name: jenkins-port-web
+    protocol: TCP
+    port: 80
+    targetPort: 8080
+  - name: jenkins-port
+    protocol: TCP
+    port: 50000
+    targetPort: 50000

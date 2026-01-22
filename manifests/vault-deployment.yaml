@@ -36,6 +36,9 @@ spec:
         - name: vault-config
           mountPath: "/vault/external/"
           readOnly: True
+        - name: ssh-key
+          mountPath: "/data/.ssh"
+          readOnly: True
       volumes:
       - name: vault-config
         configMap:
@@ -47,3 +50,6 @@ spec:
             path: policy.hcl
           - key: config
             path: vault.hcl
+      - name: ssh-key
+        secret:
+          secretName: ssh-key
