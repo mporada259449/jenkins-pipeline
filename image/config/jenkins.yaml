@@ -13,9 +13,9 @@ jenkins:
 unclassified:
   hashicorpVault:
     configuration:
-      vaultUrl: "http://vault:8200"
+      vaultUrl: "${CASC_VAULT_URL}"
       engineVersion: 2
-      prefixPath: "secrets/jenkins"
+      prefixPath: "${CASC_VAULT_PATHS}"
       vaultCredentialId: "vault-approle-id"
 
 credentials:
@@ -30,8 +30,8 @@ credentials:
               scope: GLOBAL
           - vaultSSHUserPrivateKeyImpl:
               id: "git-ssh-key"
-              path: "secrets/jenkins/ssh-key"
+              path: "${CASC_VAULT_PATHS}/ssh-key"
               privateKeyKey: "key"
               scope: GLOBAL
-              usernameKey: "git"
+              usernameKey: "username"
               passphraseKey: "passphrase"

@@ -2,7 +2,7 @@ git:5.8.0
 docker-plugin:1274.vc0203fdf2e74
 blueocean:1.27.21
 hashicorp-vault-plugin:371.v884a_4dd60fb_6
-configuration-as-code:1998.v3e50e6e9d9d3
+configuration-as-code:2006.v001a_2ca_6b_574
 job-dsl:1.93
-credentials:1447.v4cb_b_539b_5321
+credentials:1480.v2246fd131e83
 ssh-credentials:361.vb_f6760818e8c

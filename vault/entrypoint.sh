@@ -30,7 +30,7 @@ echo "Creating new secret engine"
 vault secrets enable -path=secrets/jenkins -version=2 kv
 
 echo "Creating SSH secrets"
-cat /data/.ssh/ssh-jenkins-read | vault kv put -mount=secrets/jenkins ssh-key key=-
+cat /data/.ssh/ssh-jenkins-read | vault kv put -mount=secrets/jenkins ssh-key key=- passphrase="" username=""
 
 echo "Enable AppRole auth"
 vault auth enable approle

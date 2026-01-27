@@ -1,11 +1,44 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: jenkins-deploy
-  label:
-    app: jenkins
+  name: jenkins-deployment
+  namespace: default
+  labels:
+    component: jenkins
 spec:
   replicas: 1
   selector:
+    matchLabels:
+      component: jenkins
   template:
-
+    metadata:
+      labels:
+        component: jenkins
+    spec:
+      containers:
+      - name: jenkins
+        image: my-jenkins:1.0
+        ports:
+        - containerPort: 50000
+        - containerPort: 8080
+        env:
+          - name: CASC_VAULT_URL
+            valueFrom:
+              configMapKeyRef:
+                key: CASC_VAULT_URL
+                name: jenkins-env
+          - name: CASC_VAULT_PATHS
+            valueFrom:
+              configMapKeyRef:
+                key: CASC_VAULT_PATHS
+                name: jenkins-env
+          - name: CASC_VAULT_APPROLE
+            valueFrom:
+              secretKeyRef:
+                key: CASC_VAULT_APPROLE
+                name: approle
+          - name: CASC_VAULT_APPROLE_SECRET
+            valueFrom:
+              secretKeyRef:
+                key: CASC_VAULT_APPROLE_SECRET
+                name: approle
